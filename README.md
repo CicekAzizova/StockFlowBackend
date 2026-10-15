@@ -9,23 +9,21 @@ Node.js + Express REST API for the StockFlow iOS app. Data is stored in SQLite (
 
 ## Run locally
 
-1. Extract this folder.
-2. Open a terminal in `StockFlowBackend`.
-3. Install dependencies and start the API:
-
 ```bash
+git clone https://github.com/CicekAzizova/StockFlowBackend.git
+cd StockFlowBackend
 npm install
 npm start
 ```
 
-The API listens on port `3000`. On first run, `database.js` creates `stockflow.db` and required tables/migrations automatically. Existing local database files are intentionally not included in this source archive; keep your own database backup before replacing an existing backend.
+The API listens on `http://localhost:3000`. The repository includes a demo database (`stockflow.db`) with sample products, sales and the test accounts below, plus the product images in `uploads/`. If `stockflow.db` is missing, `database.js` creates it and the required tables automatically.
 
-Set a private JWT secret before starting the server outside local development:
+## Test accounts
 
-```bash
-export JWT_SECRET="replace-with-a-long-random-secret"
-npm start
-```
+| Role | Email | Password |
+|------|-------|----------|
+| Owner | owner@gmail.com | 123456 |
+| Sales associate | seller2@test.com | 1234567 |
 
 ## Main endpoints
 
@@ -70,4 +68,11 @@ A successful response is `201 Created` with a `salesAssociate` object. Passwords
 
 ## Notes
 
-This is an educational MVP. Before production deployment, configure HTTPS, a strong secret manager, backups, rate limiting, request logging, and stricter upload validation/storage. Do not commit local database files, credentials, or uploaded user data to a public repository.
+Set a private JWT secret before starting the server outside local development:
+
+```bash
+export JWT_SECRET="replace-with-a-long-random-secret"
+npm start
+```
+
+This is an educational MVP. Before production deployment, configure HTTPS, a strong secret manager, backups, rate limiting, request logging, and stricter upload validation/storage. The demo database and images are included only for evaluation of this student project.
